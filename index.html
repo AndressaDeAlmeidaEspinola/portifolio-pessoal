@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br" data-theme="light">
+    
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,11 @@
 
         <meta name="description" content="Portfólio pessoal com Sobre, Formação, Portfólio e Contato." />
 
+        <!-- IMPORTA AS CONFIGURAÇÕES DE ESTILO COM CSS-->
         <link rel="stylesheet" href="css/style.css">
+
+        <!-- IMPORTA AS VALIDAÇÕES COM JAVASCRIPT-->
+        <script type="text/javascript" async rsc="js/script.js"></script>
     </head>
 
     <body>
@@ -47,7 +52,7 @@
                     <p>Olá! Sou <strong>Andressa</strong>, desenvolvedora focada em criar soluções simples e eficientes.
                     Tenho interesse em <em>Java</em>, <em>Spring</em>, <em>Arquitetura Limpa</em> e <em>aplicações Web</em>.
                     </p>
-                    <p>Hobbies: leitura, trilhas, música e projetos open-source.</p>
+                    <p>Hobbies: leitura, jogos, música e cinema.</p>
                     <p>
                     <span class="chip">HTML5</span>
                     <span class="chip">CSS3</span>
@@ -69,10 +74,10 @@
             <div class="block">
                 <h2 id="h-formacao">Formação</h2>
                 <ul>
-                <li><strong>Graduação</strong> — Seu Curso (Instituição, Ano de conclusão)</li>
-                <li><strong>Cursos</strong> — Ex.: Formação Java, Estruturas de Dados, Web Acessível</li>
-                <li><strong>Idiomas</strong> — Português (nativo), Inglês (intermediário/avançado)</li>
-                <li><strong>Certificações</strong> — (opcional) AZ-900, etc.</li>
+                <li><strong>Graduação</strong> — Análise e Desenvolvimento de Sistemas</li>
+                <li><strong>Cursos</strong> — Formação Java, Estruturas de Dados, Web Acessível</li>
+                <li><strong>Idiomas</strong> — Português (nativo), Inglês (básico)</li>
+                <li><strong>Certificações</strong> — Curso Fundamentos Quality Assurance_ TestPlan e boas práticas, Introdução a programação, Métodos Java,  </li>
                 </ul>
             </div>
         </section>
@@ -82,34 +87,16 @@
         <section id="portfolio" aria-labelledby="h-portfolio">
         <div class="block">
             <h2 id="h-portfolio">Portfólio</h2>
-            <p class="muted">Exemplos de trabalhos. Substitua pelos seus links reais (GitHub, GitHub Pages, etc.).</p>
             <div class="cards" role="list">
             <article class="card" role="listitem">
-                <img src="https://via.placeholder.com/800x450.png?text=Projeto+1" alt="Imagem do projeto 1">
+                <img src="img/andyhair.png" alt="Imagem do projeto 1">
                 <div class="content">
-                <h3>Projeto 1 — Landing Page</h3>
-                <p>Landing responsiva em HTML/CSS/JS com acessibilidade e tema escuro.</p>
-                <p><a href="#" target="_blank" rel="noopener">Ver projeto</a> · <a href="#" target="_blank" rel="noopener">Código</a></p>
+                <h3>Projeto 1 — Andy Hair</h3>
+                <p>Template de um projeto em Java para salão de beleza.</p>
+                <p><a href="#" target="_blank" rel="noopener">Ver projeto</a> · <a href="https://github.com/AndressaDeAlmeidaEspinola/andyhair" target="_blank" rel="noopener">Código</a></p>
                 </div>
             </article>
 
-            <article class="card" role="listitem">
-                <img src="https://via.placeholder.com/800x450.png?text=Projeto+2" alt="Imagem do projeto 2">
-                <div class="content">
-                <h3>Projeto 2 — Consumo de API</h3>
-                <p>Aplicação que consome API pública e exibe dados em tabela filtrável.</p>
-                <p><a href="#" target="_blank" rel="noopener">Ver projeto</a> · <a href="#" target="_blank" rel="noopener">Código</a></p>
-                </div>
-            </article>
-
-            <article class="card" role="listitem">
-                <img src="https://via.placeholder.com/800x450.png?text=Projeto+3" alt="Imagem do projeto 3">
-                <div class="content">
-                <h3>Projeto 3 — Jogo JS</h3>
-                <p>Mini-jogo em JavaScript puro, com teclado e placar.</p>
-                <p><a href="#" target="_blank" rel="noopener">Ver projeto</a> · <a href="#" target="_blank" rel="noopener">Código</a></p>
-                </div>
-            </article>
             </div>
         </div>
         </section>
@@ -166,145 +153,8 @@
     </div>
 
     <footer>
-        © <span id="ano"></span> • Seu Nome •
+        © <span id="ano"></span> • Andressa Espinola •
         <a href="https://github.com/AndressaDeAlmeidaEspinola/portifolio-pessoal" target="_blank" rel="noopener">Repositório no GitHub</a>
     </footer>
-
-  <script>
-    /* ===========================================================
-       JavaScript puro (sem bibliotecas)
-       - Menu responsivo/hamburger
-       - Destaque de link ativo por seção (IntersectionObserver)
-       - Tema claro/escuro com persistência (localStorage + prefers-color-scheme)
-       - Validação do formulário e simulação de envio com modal
-       =========================================================== */
-
-    // Utilidades
-    const $ = (sel, ctx=document) => ctx.querySelector(sel);
-    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
-
-    // Ano no rodapé
-    $("#ano").textContent = new Date().getFullYear();
-
-    // ====== Menu responsivo (abre/fecha em mobile) ======
-    const btnMenu = $("#btnMenu");
-    const navList = $("#menu");
-    btnMenu?.addEventListener("click", () => {
-      const open = navList.classList.toggle("open");
-      btnMenu.setAttribute("aria-expanded", String(open));
-    });
-    // Fecha menu ao clicar em um link (mobile)
-    $$("#menu a").forEach(a => a.addEventListener("click", () => {
-      navList.classList.remove("open");
-      btnMenu.setAttribute("aria-expanded", "false");
-    }));
-
-    // ====== Destaque do link ativo conforme a rolagem ======
-    const sections = ["sobre", "formacao", "portfolio", "contato"].map(id => document.getElementById(id));
-    const links = $$("#menu a");
-    const mapLink = Object.fromEntries(links.map(a => [a.getAttribute("href").slice(1), a]));
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const id = entry.target.id;
-        if(entry.isIntersecting){
-          links.forEach(l => l.classList.remove("active"));
-          mapLink[id]?.classList.add("active");
-          history.replaceState(null, "", `#${id}`); // melhora UX sem recarregar
-        }
-      });
-    }, { rootMargin: "-50% 0px -45% 0px", threshold: [0, 1] });
-
-    sections.forEach(sec => io.observe(sec));
-
-    // ====== Tema claro/escuro ======
-    const themeToggle = $("#themeToggle");
-    const root = document.documentElement;
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    function setTheme(t){
-      root.setAttribute("data-theme", t);
-      localStorage.setItem("theme", t);
-      themeToggle.textContent = t === "dark" ? "☀️ Tema" : "🌙 Tema";
-      themeToggle.setAttribute("aria-label", t === "dark" ? "Alternar para tema claro" : "Alternar para tema escuro");
-    }
-    // Tema inicial: localStorage → prefers-color-scheme → light
-    setTheme(localStorage.getItem("theme") || (prefersDark ? "dark" : "light"));
-
-    themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      setTheme(next);
-    });
-
-    // ====== Validação do formulário e simulação de envio ======
-    const form = $("#formContato");
-    const errNome = $("#errNome");
-    const errEmail = $("#errEmail");
-    const errMsg  = $("#errMsg");
-    const statusEnvio = $("#statusEnvio");
-    const modal = $("#modalOk");
-    const fecharModal = $("#fecharModal");
-
-    function validaEmail(email){
-      // Regex simples e suficiente para validação básica
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      // Limpa mensagens anteriores
-      [errNome, errEmail, errMsg].forEach(el => el.textContent = "");
-      statusEnvio.textContent = "";
-
-      const nome = $("#nome").value.trim();
-      const email = $("#email").value.trim();
-      const msg = $("#mensagem").value.trim();
-
-      let ok = true;
-
-      if(nome.length < 3){
-        errNome.textContent = "Informe seu nome (mínimo 3 caracteres).";
-        ok = false;
-      }
-      if(!validaEmail(email)){
-        errEmail.textContent = "E-mail inválido. Ex.: usuario@dominio.com";
-        ok = false;
-      }
-      if(msg.length < 10){
-        errMsg.textContent = "Descreva sua mensagem (mínimo 10 caracteres).";
-        ok = false;
-      }
-
-      if(!ok) return;
-
-      // Simulação de envio (sem backend): feedback, limpa campos e exibe modal
-      statusEnvio.textContent = "Enviando...";
-      setTimeout(() => {
-        form.reset();
-        statusEnvio.textContent = "";
-        modal.classList.add("show");
-        modal.setAttribute("aria-hidden", "false");
-        $("#nome").focus(); // mantém foco na página após fechar o modal
-      }, 600);
-    });
-
-    fecharModal.addEventListener("click", () => {
-      modal.classList.remove("show");
-      modal.setAttribute("aria-hidden", "true");
-    });
-    // Fecha modal ao clicar fora
-    modal.addEventListener("click", (ev) => {
-      if(ev.target === modal){ fecharModal.click(); }
-    });
-    // Fecha modal com Esc
-    document.addEventListener("keydown", (ev) => {
-      if(ev.key === "Escape" && modal.classList.contains("show")) fecharModal.click();
-    });
-
-    // ====== Melhoria de acessibilidade: foco visível ao navegar por teclado ======
-    document.body.addEventListener("keyup", function(e){
-      if(e.key === "Tab"){ document.body.classList.add("using-keyboard"); }
-    }, { once:true });
-  </script>
 </body>
 </html>
